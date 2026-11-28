@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Paleta oficial do projeto
+       #F6F6F6 fundo geral · #DEDEFB seleção suave · #18246E texto principal
+       #184A6E texto secundário · #465193 navegação · #7D81AA divisores
+       #4EA0FE realces do mapa · #1569D9 ações primárias */
+    --background: 0 0% 96.5%;
+    --foreground: 232 64% 26%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 232 64% 26%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 64% 26%;
+
+    --primary: 214 82% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 79% 93%;
+    --secondary-foreground: 232 64% 26%;
+
+    --muted: 240 24% 95%;
+    --muted-foreground: 205 64% 26%;
+
+    --accent: 240 79% 93%;
+    --accent-foreground: 232 64% 26%;
+
+    --destructive: 0 66% 47%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 235 21% 88%;
+    --input: 235 21% 88%;
+    --ring: 214 82% 47%;
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: 'ss01' 1;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply text-ink font-bold tracking-tight;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply rounded-xl border border-border bg-card;
+  }
+
+  .skip-link {
+    @apply absolute left-4 top-4 z-50 -translate-y-24 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform focus:translate-y-0;
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    @apply sr-only;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+}
