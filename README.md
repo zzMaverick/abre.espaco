@@ -4,7 +4,7 @@ Protótipo funcional em português do Brasil para o **Desafio 02 do Ideathon Ter
 
 Escolas, universidades, associações e espaços privados abrem um ambiente por algumas horas — para esporte, oficinas, aulas, encontros e pequenos eventos. O organizador responde rápido a quatro perguntas: **o espaço comporta meu grupo? está livre pelo tempo que preciso? quanto custa? como consigo autorização?**
 
-> Todos os dados são **demonstrativos**. Instituições, espaços, endereços, valores, o mapa e as plantas são fictícios e ilustrativos.
+> Instituições, espaços, endereços e valores são demonstrativos. O mapa foi fornecido pela equipe; o percurso é uma proposta visual e precisa ser validado em campo antes de ser divulgado como seguro.
 
 ## Como rodar localmente
 
@@ -27,12 +27,12 @@ A demonstração funciona **sem login, sem chave de API e sem serviço externo**
 
 ## Tecnologias
 
-React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui (Radix UI) · lucide-react · Recharts (SVG) · React Router · date-fns · plantas e mapa desenhados em SVG.
+React 18 · TypeScript · Vite · Tailwind CSS · shadcn/ui (Radix UI) · lucide-react · Recharts (SVG) · React Router · date-fns · mapa-base com paradas interativas e plantas em SVG.
 
 ## Telas
 
-- **Explorar espaços** (`/`) — busca por data, hora, duração e número de pessoas; filtros por tipo de ambiente, gratuidade e recursos de acessibilidade. Duas colunas no desktop (busca/resultados + mapa esquemático); no celular, alternância **Lista / Mapa**. Selecionar um marcador destaca o card e vice-versa.
-- **Detalhe e reserva** (`/espaco/:id`) — imagem/ilustração, capacidade, atividades, equipamentos, acesso e agenda (uso institucional, horas abertas à comunidade, pedidos pendentes e reservas confirmadas). O organizador escolhe o intervalo, a atividade e os participantes, revisa as condições e clica em **Solicitar horário**. Aba **Plano de ativação** na quadra.
+- **Explorar espaços** (`/`) — busca por data, hora, duração e número de pessoas; filtros por tipo de ambiente, gratuidade e recursos de acessibilidade. Alternância **Lista / Mapa** com o mapa-base enviado pela equipe, rota tracejada e paradas interativas. O percurso é ilustrativo e ainda requer verificação em campo.
+- **Detalhe e reserva** (`/espaco/:id`) — imagens ilustrativas do tipo de ambiente, capacidade, atividades, equipamentos, acesso e agenda (uso institucional, horas abertas à comunidade, pedidos pendentes e reservas confirmadas). O organizador escolhe o intervalo, a atividade e os participantes, revisa as condições e clica em **Solicitar horário**. Aba **Plano de ativação** na quadra.
 - **Minhas reservas** (`/reservas`) — acompanha o pedido como pendente, aprovado, recusado, cancelado ou realizado, com ação de cancelar (que libera o horário).
 - **Painel do gestor** (`/gestor`) — agenda da semana, pedidos que exigem decisão (com validação de capacidade e disponibilidade), registro de realização, cadastro de ambiente, abertura de faixas de horário, bloqueio de períodos e registro de manutenção.
 

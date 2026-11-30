@@ -95,8 +95,6 @@ export interface Space {
   access: string[]
   resources: AccessResource[]
   restrictions: string[]
-  /** Posição no mapa esquemático (viewBox 0 0 600 420). */
-  map: { x: number; y: number }
   agenda: WeekAgenda
   activationPlan?: ActivationPlan
 }

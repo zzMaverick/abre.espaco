@@ -392,14 +392,20 @@ function Gallery({ space }: { space: Space }) {
       <CarouselContent className="ml-0">
         {photos.map((prompt, photoIndex) => (
           <CarouselItem key={photoIndex} className="pl-0">
-            <div className="aspect-[16/10] w-full">
+            <div className="relative aspect-[16/10] w-full">
               <SpacePhoto
                 prompt={prompt}
                 type={space.type}
-                alt={`${space.name} — foto ${photoIndex + 1} de ${photos.length}`}
+                alt={`Imagem ilustrativa ${photoIndex + 1} de ${photos.length} para ${space.name}`}
                 size="landscape_4_3"
                 priority={photoIndex === 0}
               />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-3 left-3 rounded-full bg-card/90 px-2.5 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur"
+              >
+                Imagem ilustrativa
+              </span>
             </div>
           </CarouselItem>
         ))}

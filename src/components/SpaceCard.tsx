@@ -45,12 +45,18 @@ export function SpaceCard({
           <SpacePhoto
             prompt={space.photos[0]}
             type={space.type}
-            alt={`${space.name} — ${space.institution}`}
+            alt={`Imagem ilustrativa do ambiente ${space.name} — ${space.institution}`}
             priority={index < 4}
             className="transition-transform duration-500 group-hover:scale-[1.03]"
           />
           <span className="absolute left-3 top-3 rounded-full bg-card/95 px-2.5 py-1 text-xs font-semibold text-ink shadow-sm backdrop-blur">
             {SPACE_CATEGORY_LABELS[space.type]}
+          </span>
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 left-3 rounded-full bg-card/90 px-2 py-1 text-[10px] font-semibold text-ink shadow-sm backdrop-blur"
+          >
+            Imagem ilustrativa
           </span>
           {!result.fits && (
             <span className="absolute bottom-3 left-3 rounded-full bg-ink/85 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">

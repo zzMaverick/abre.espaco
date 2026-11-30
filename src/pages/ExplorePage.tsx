@@ -111,11 +111,11 @@ export function ExplorePage() {
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
       {/* Barra de busca compacta, sobre superfície branca quase de largura total. */}
-      <section className="rounded-2xl border border-border bg-card p-2 shadow-sm">
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative w-full md:min-w-[240px] md:flex-1">
+      <section className="w-full min-w-0 rounded-2xl border border-border bg-card p-2 shadow-sm">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <div className="relative w-full min-w-0 md:min-w-[240px] md:flex-1">
             <Search
               className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-muted"
               aria-hidden="true"
@@ -125,7 +125,7 @@ export function ExplorePage() {
               aria-label="Buscar por bairro, espaço ou atividade"
               value={filters.query}
               placeholder="Buscar por bairro, espaço ou atividade"
-              className="h-11 border-0 bg-transparent pl-10 text-base shadow-none focus-visible:ring-0"
+              className="h-11 w-full min-w-0 border-0 bg-transparent pl-10 text-base shadow-none focus-visible:ring-0"
               onChange={(event) => setFilters({ query: event.target.value })}
             />
           </div>
@@ -200,8 +200,8 @@ export function ExplorePage() {
       </section>
 
       {/* Faixa horizontal de categorias. */}
-      <nav aria-label="Categorias de ambiente">
-        <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <nav aria-label="Categorias de ambiente" className="w-full min-w-0">
+        <ul className="flex min-w-0 gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {CATEGORIES.map((category) => {
             const active = isCategoryActive(category.type)
             return (
@@ -293,9 +293,10 @@ export function ExplorePage() {
       ) : (
         <Card>
           <CardContent className="pt-5">
-            <h2 className="mb-1 text-lg font-bold text-ink">Entorno da Praça Universitária</h2>
+            <h2 className="mb-1 text-lg font-bold text-ink">Rota comunitária sugerida</h2>
             <p className="mb-3 text-sm text-ink-soft">
-              Mapa esquemático do piloto. Selecione um marcador para destacar o card correspondente.
+              O mapa destaca o percurso e os pontos de referência entre os locais do piloto.
+              Selecione uma parada ou um espaço para ver mais detalhes.
             </p>
             <NeighborhoodMap
               results={results}

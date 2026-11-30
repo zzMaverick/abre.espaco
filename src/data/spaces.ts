@@ -130,7 +130,6 @@ export const SPACES: Space[] = [
       'Sem som amplificado após as 11h',
       'Grupo deve deixar o local limpo ao final',
     ],
-    map: { x: 392, y: 118 },
     agenda: {
       1: schoolWeek('Aulas de educação física'),
       2: schoolWeek('Aulas de educação física'),
@@ -260,7 +259,6 @@ export const SPACES: Space[] = [
       'Não é permitido servir comida no auditório',
       'Reserva mínima de 2 horas',
     ],
-    map: { x: 500, y: 258 },
     agenda: {
       1: [slot(1, '18:00', '22:00', 'comunidade', 'Locação por hora')],
       2: [slot(2, '18:00', '22:00', 'comunidade', 'Locação por hora')],
@@ -306,7 +304,6 @@ export const SPACES: Space[] = [
     access: ['Entrada pela rua, sem escadas', 'Banheiro no corredor ao lado'],
     resources: ['acesso-cadeira-rodas', 'banheiro-adaptado'],
     restrictions: ['Sem uso de solda', 'Responsável técnico presente'],
-    map: { x: 118, y: 298 },
     agenda: {
       3: [slot(3, '14:00', '18:00', 'comunidade', 'Locação por hora')],
       5: [slot(5, '14:00', '18:00', 'comunidade', 'Locação por hora')],
@@ -344,7 +341,6 @@ export const SPACES: Space[] = [
     access: ['Entrada pelo portão social', 'Piso nivelado em todo o pátio'],
     resources: ['rampa', 'banheiro-adaptado', 'vaga-pcd'],
     restrictions: ['Sem frituras', 'Som até as 20h'],
-    map: { x: 198, y: 108 },
     agenda: {
       1: schoolWeek('Aulas e intervalo'),
       2: schoolWeek('Aulas e intervalo'),
@@ -386,7 +382,6 @@ export const SPACES: Space[] = [
     access: ['Entrada pela recepção do Bloco B', 'Acesso por rampa até o piso da sala'],
     resources: ['rampa', 'banheiro-adaptado', 'acesso-cadeira-rodas'],
     restrictions: ['Sem uso de cozinha', 'Máximo de 30 pessoas sentadas'],
-    map: { x: 352, y: 168 },
     agenda: {
       2: [slot(2, '19:00', '22:00', 'comunidade', 'Cessão noturna à comunidade')],
       4: [slot(4, '19:00', '22:00', 'comunidade', 'Cessão noturna à comunidade')],
@@ -431,7 +426,6 @@ export const SPACES: Space[] = [
     access: ['Entrada independente pela rua', 'Técnico responsável no primeiro uso'],
     resources: ['banheiro-adaptado'],
     restrictions: ['Som em volume controlado', 'Sem uso de instrumentos de sopro'],
-    map: { x: 96, y: 196 },
     agenda: {
       2: [slot(2, '18:00', '22:00', 'comunidade', 'Locação por hora')],
       4: [slot(4, '18:00', '22:00', 'comunidade', 'Locação por hora')],
@@ -471,7 +465,6 @@ export const SPACES: Space[] = [
     access: ['Entrada pela Avenida Anhanguera', 'Estacionamento na frente'],
     resources: ['rampa', 'banheiro-adaptado', 'vaga-pcd'],
     restrictions: ['Sem fogos', 'Limpeza da cozinha por conta do locatário'],
-    map: { x: 432, y: 348 },
     agenda: {
       5: [slot(5, '18:00', '23:00', 'comunidade', 'Locação por hora')],
       6: [slot(6, '09:00', '23:00', 'comunidade', 'Locação por hora')],
@@ -511,7 +504,6 @@ export const SPACES: Space[] = [
     access: ['Entrada pelo portão de serviços', 'Bebedouro ao lado da quadra'],
     resources: ['rampa', 'banheiro-adaptado', 'vaga-pcd'],
     restrictions: ['Necessário usar calçado adequado', 'Sem uso de material pirotécnico'],
-    map: { x: 268, y: 300 },
     agenda: {
       1: schoolWeek('Aulas de educação física'),
       2: schoolWeek('Aulas de educação física'),
@@ -553,7 +545,6 @@ export const SPACES: Space[] = [
     access: ['Entrada pelo Bloco A', 'Piso único, sem escadas'],
     resources: ['rampa', 'banheiro-adaptado', 'acesso-cadeira-rodas'],
     restrictions: ['Ambiente silencioso', 'Devolver o acervo à estante'],
-    map: { x: 300, y: 150 },
     agenda: {
       3: [slot(3, '14:00', '17:00', 'comunidade', 'Clube de leitura')],
       6: [slot(6, '08:00', '12:00', 'comunidade', 'Cessão de sábado')],
@@ -564,32 +555,3 @@ export const SPACES: Space[] = [
 export function getSpace(spaces: Space[], id: string | undefined): Space | undefined {
   return spaces.find((s) => s.id === id)
 }
-
-/** Marco do mapa esquemático (ilustrativo). */
-export interface MapLandmark {
-  id: string
-  label: string
-  x: number
-  y: number
-  kind: 'praca' | 'referencia'
-}
-
-export const MAP_LANDMARKS: MapLandmark[] = [
-  { id: 'praca', label: 'Praça Universitária', x: 300, y: 210, kind: 'praca' },
-  { id: 'campus', label: 'Campus universitário', x: 90, y: 60, kind: 'referencia' },
-  { id: 'terminal', label: 'Terminal universitário', x: 540, y: 60, kind: 'referencia' },
-]
-
-export const MAP_STREETS: { id: string; label: string; d: string; labelX: number; labelY: number }[] = [
-  { id: 'av-universitaria', label: 'Avenida Universitária', d: 'M20 92 H580', labelX: 60, labelY: 84 },
-  { id: 'av-anhanguera', label: 'Avenida Anhanguera', d: 'M20 330 H580', labelX: 60, labelY: 322 },
-  { id: 'rua-261', label: 'Rua 261', d: 'M120 20 V400', labelX: 128, labelY: 40 },
-  { id: 'rua-5', label: 'Rua 5', d: 'M470 20 V400', labelX: 478, labelY: 40 },
-]
-
-export const MAP_BLOCKS: { x: number; y: number; w: number; h: number }[] = [
-  { x: 150, y: 110, w: 90, h: 60 },
-  { x: 150, y: 240, w: 90, h: 60 },
-  { x: 350, y: 240, w: 90, h: 60 },
-  { x: 340, y: 110, w: 90, h: 60 },
-]

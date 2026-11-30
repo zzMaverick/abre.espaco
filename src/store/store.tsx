@@ -260,7 +260,6 @@ function normalizeSpaces(spaces: Space[]): Space[] {
     access: space.access ?? [],
     resources: space.resources ?? [],
     restrictions: space.restrictions ?? [],
-    map: space.map ?? { x: 300, y: 210 },
     agenda: space.agenda ?? {},
   }))
 }
@@ -700,7 +699,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         access: input.access,
         resources: input.resources,
         restrictions: input.restrictions,
-        map: { x: 300 + (Math.random() * 120 - 60), y: 210 + (Math.random() * 90 - 45) },
         agenda,
       }
 

@@ -4,7 +4,7 @@ import type { SpaceType } from './types'
  * Endpoint de geração de imagem usado pelo protótipo.
  * Cada fotografia do anúncio é montada a partir de um prompt em inglês.
  */
-const IMAGE_ENDPOINT = '/api/ide/v1/tool_text_to_image'
+const IMAGE_ENDPOINT = 'https://coresg-normal.trae.ai/api/ide/v1/text_to_image'
 
 export type PhotoSize =
   | 'square_hd'

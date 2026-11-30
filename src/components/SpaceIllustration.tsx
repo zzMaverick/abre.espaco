@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
 import {
   Dumbbell,
   Hammer,
@@ -22,6 +22,8 @@ const TYPE_META: Record<SpaceType, { Icon: LucideIcon; from: string; to: string 
   estudio: { Icon: Music4, from: '#E4E0F6', to: '#D9E3F5' },
   salao: { Icon: PartyPopper, from: '#F6DEDE', to: '#EFE0F3' },
 }
+
+const MAX_PHOTO_RETRIES = 3
 
 /** Ilustração procedural do ambiente, usada enquanto a foto carrega ou como reserva. */
 export function Scene({ type, className }: { type: SpaceType; className?: string }) {
@@ -67,8 +69,46 @@ export function SpacePhoto({
   size?: PhotoSize
   priority?: boolean
 }) {
+  const [attempt, setAttempt] = useState(0)
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
+  const retryTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const src = `${photoUrl(prompt, size)}${attempt ? `&refresh=${attempt}` : ''}`
+
+  useEffect(
+    () => () => {
+      if (retryTimer.current) clearTimeout(retryTimer.current)
+    },
+    [],
+  )
+
+  const retryPhoto = () => {
+    if (attempt >= MAX_PHOTO_RETRIES) {
+      setFailed(true)
+      return
+    }
+
+    retryTimer.current = setTimeout(
+      () => {
+        setLoaded(false)
+        setAttempt((current) => current + 1)
+        retryTimer.current = null
+      },
+      1200 * 2 ** attempt,
+    )
+  }
+
+  const handlePhotoLoad = (event: SyntheticEvent<HTMLImageElement>) => {
+    const image = event.currentTarget
+    const isGenerationPreview = image.naturalWidth >= 1600 && image.naturalHeight >= 1600
+
+    if (isGenerationPreview) {
+      retryPhoto()
+      return
+    }
+
+    setLoaded(true)
+  }
 
   return (
     <div className={cn('relative size-full overflow-hidden bg-lilac', className)}>
@@ -82,7 +122,8 @@ export function SpacePhoto({
       </div>
       {!failed && (
         <img
-          src={photoUrl(prompt, size)}
+          key={attempt}
+          src={src}
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
@@ -90,8 +131,8 @@ export function SpacePhoto({
             'absolute inset-0 size-full object-cover transition-opacity duration-500',
             loaded ? 'opacity-100' : 'opacity-0',
           )}
-          onLoad={() => setLoaded(true)}
-          onError={() => setFailed(true)}
+          onLoad={handlePhotoLoad}
+          onError={retryPhoto}
         />
       )}
     </div>
