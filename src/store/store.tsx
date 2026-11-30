@@ -685,7 +685,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         institutionKind: input.modality === 'pago' ? 'privado' : 'publico',
         type: input.type,
         description:
-          input.description.trim() || 'Ambiente anunciado no Abre Espaço pelos responsáveis.',
+          input.description.trim() || 'Ambiente anunciado no Alug.AI pelos responsáveis.',
         capacity: input.capacity,
         areaM2: input.areaM2,
         modality: input.modality,

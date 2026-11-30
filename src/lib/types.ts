@@ -1,4 +1,4 @@
-// Tipos centrais do Abre Espaço.
+// Tipos centrais do Alug.AI.
 // Todos os dados desta demonstração são fictícios e servem apenas para a banca.
 
 export type Profile = 'organizador' | 'gestor'

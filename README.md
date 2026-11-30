@@ -1,4 +1,4 @@
-# Abre Espaço
+# Alug.AI
 
 Protótipo funcional em português do Brasil para o **Desafio 02 do Ideathon TerritórIA** (Setor Leste Universitário, Goiânia).
 

@@ -1,9 +1,9 @@
 {
-  "name": "abre-espaco",
+  "name": "alug-ai",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Abre Espaço - protótipo funcional para o Desafio 02 do Ideathon TerritórIA (Setor Leste Universitário, Goiânia)",
+  "description": "Alug.AI - protótipo funcional para o Desafio 02 do Ideathon TerritórIA (Setor Leste Universitário, Goiânia)",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",

@@ -19,35 +19,6 @@ import { Separator } from '@/components/ui/separator'
 import { DemoGuide } from '@/components/DemoGuide'
 import { cn } from '@/lib/utils'
 
-/** Marca "Abre Espaço": porta entreaberta. */
-export function DoorGlyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden="true">
-      <path
-        d="M5 20V5.2A1.2 1.2 0 0 1 6.2 4h9.1a1.2 1.2 0 0 1 1.2 1.2V20"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M14.2 6.6 8 7.9v11.3l6.2-1.4z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <circle cx="12.5" cy="13" r="0.9" fill="currentColor" />
-      <path
-        d="M17 17.5a8 8 0 0 1-1.6 4.6"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.55"
-      />
-    </svg>
-  )
-}
-
 const MENU_LINKS = [
   { to: '/', label: 'Explorar espaços', icon: Compass, end: true },
   { to: '/reservas', label: 'Meus pedidos', icon: CalendarCheck2, end: false },
@@ -76,12 +47,14 @@ export function AppShell() {
           <NavLink
             to="/"
             className="flex items-center gap-2 rounded-md"
-            aria-label="Abre Espaço — início"
+            aria-label="Alug.AI — início"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-white">
-              <DoorGlyph className="h-5 w-5" />
-            </span>
-            <span className="text-lg font-bold leading-none text-ink">Abre Espaço</span>
+            <img
+              src="/mascote-alug-ai.png"
+              alt=""
+              className="h-12 w-8 shrink-0 object-contain"
+            />
+            <span className="text-lg font-bold leading-none text-ink">Alug.AI</span>
           </NavLink>
 
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
@@ -217,7 +190,7 @@ export function AppShell() {
         <div className="mx-auto max-w-[1320px] px-4 py-6 text-xs text-ink-soft">
           <p className="flex items-center gap-2 font-semibold text-ink">
             <ShieldCheck className="h-4 w-4 text-sky-link" aria-hidden="true" />
-            Abre Espaço · Ideathon TerritórIA
+            Alug.AI · Ideathon TerritórIA
           </p>
           <p className="mt-1">
             Espaços do Setor Leste Universitário, em Goiânia, referenciados pela Praça Universitária.
